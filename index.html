@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Hug Day | Zarish & Sameer</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --soft-pink: #ffccd5;
+            --bg: #fff0f3;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 40px;
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.15);
+            text-align: center;
+            width: 380px;
+            position: relative;
+            border: 2px solid #ffe5ec;
+        }
+
+        h1 { 
+            color: var(--primary); 
+            font-size: 32px; 
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .stage {
+            height: 200px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            background: #fffafa;
+            border-radius: 25px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 1px dashed #ffb3c1;
+        }
+
+        .char {
+            width: 120px;
+            height: 130px;
+            position: absolute;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            bottom: 10px;
+        }
+
+        .char-img {
+            font-size: 70px;
+            filter: drop-shadow(0 5px 8px rgba(0,0,0,0.1));
+            cursor: pointer;
+        }
+
+        .name {
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 8px;
+            color: #d63384;
+            background: #ffeeef;
+            padding: 2px 10px;
+            border-radius: 10px;
+        }
+
+        #zarish { left: 20px; }
+        #sameer { right: 20px; }
+
+        /* The Hugging Logic */
+        .hugging #zarish { left: 90px; transform: rotate(5deg); z-index: 2; }
+        .hugging #sameer { right: 90px; transform: rotate(-5deg); z-index: 1; }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+        }
+
+        .btn:hover { 
+            transform: translateY(-3px) scale(1.05); 
+            background: #ff758f;
+            box-shadow: 0 12px 25px rgba(255, 77, 109, 0.4);
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: var(--primary);
+            font-size: 25px;
+            pointer-events: none;
+            z-index: 10;
+            animation: floatUp 2s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-150px) scale(2) rotate(45deg); opacity: 0; }
+        }
+
+        #msg {
+            font-size: 18px;
+            color: #555;
+            min-height: 50px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Happy Hug Day! ❤️</h1>
+
+        <div class="stage" id="stage">
+            <div id="zarish" class="char">
+                <div class="char-img">🐼</div>
+                <div class="name">Zarish</div>
+            </div>
+            <div id="sameer" class="char">
+                <div class="char-img">🦁</div>
+                <div class="name">Sameer</div>
+            </div>
+        </div>
+
+        <p id="msg">Aaj Hug Day hai! Zarish aur Sameer ko milao... 🤗</p>
+        <button class="btn" onclick="makeThemHug()">Send Virtual Hug!</button>
+    </div>
+
+    <script>
+        function makeThemHug() {
+            const stage = document.getElementById('stage');
+            const msg = document.getElementById('msg');
+            
+            if(!stage.classList.contains('hugging')) {
+                stage.classList.add('hugging');
+                msg.innerHTML = "<b>Aww! Kitna pyara hug hai! ❤️</b><br>Zarish & Sameer Forever!";
+                spawnHearts();
+            } else {
+                stage.classList.remove('hugging');
+                msg.innerText = "Ek baar phir se hug karna hai? 🤗";
+            }
+        }
+
+        function spawnHearts() {
+            for(let i=0; i<15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = ["❤️", "💖", "💗", "💕"][Math.floor(Math.random() * 4)];
+                    heart.className = "heart-particle";
+                    heart.style.left = (Math.random() * 100 + 140) + "px";
+                    heart.style.bottom = "80px";
+                    document.querySelector('.card').appendChild(heart);
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 150);
+            }
+        }
+    </script>
+</body>
+</html>
